@@ -1,44 +1,96 @@
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#183c32"><title>A hét dala</title>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172d26">
+<title>Marjaniemi · A hét dala</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#183c32;color:#f7f1df;font-family:Georgia,'Times New Roman',serif;text-align:center}
-main{width:min(100%,520px)}h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:400;margin:0 0 30px}
-#weekline{font:15px/1.5 Arial,sans-serif;opacity:.8;margin-bottom:20px}
-a.listen{display:inline-block;padding:17px 34px;border-radius:6px;background:#f2e8cc;color:#183c32;text-decoration:none;font:bold 16px Arial,sans-serif;letter-spacing:.08em}
-a.listen:hover{background:#fff8e8}#hint{margin-top:20px;font:13px Arial,sans-serif;opacity:.7}
-#testnav{display:none;margin-top:34px;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
-#testnav button{border:1px solid #d9d0b9;border-radius:5px;background:transparent;color:#f7f1df;padding:10px 14px;cursor:pointer;font:14px Arial,sans-serif}
-#testnav button:disabled{opacity:.35;cursor:default}#counter{min-width:62px;font:14px Arial,sans-serif}
-#testlabel{display:none;margin-top:14px;font:12px Arial,sans-serif;opacity:.65}
-</style></head><body><main>
-<div id="weekline">A hét dala: …</div><h1 id="songtitle">MEGHALLGATOM</h1>
-<a class="listen" id="listen" href="#" target="_blank" rel="noopener">MEGHALLGATOM</a>
-<div id="hint">A heti meglepetés</div>
-<div id="testnav"><button id="prev" type="button">← ELŐZŐ</button><span id="counter">1 / 52</span><button id="next" type="button">KÖVETKEZŐ →</button></div>
-<div id="testlabel">TESZTMÓD – a nyilakkal végigléphetsz az 52 héten</div>
-</main><script>
-const songs = [{"artist": "Robbie Williams", "title": "Feel", "id": "iy4mXZN1Zzk"}, {"artist": "Lionel Richie", "title": "Hello", "id": "U7Z0qpn_OQs"}, {"artist": "Richard Marx", "title": "Right Here Waiting", "id": "S_E2EHVxNAE"}, {"artist": "Phil Collins", "title": "Against All Odds", "id": "hKVvRnr23nQ"}, {"artist": "Bryan Adams", "title": "Heaven", "id": "3eT464L1YRA"}, {"artist": "Bon Jovi", "title": "Always", "id": "3Axg4TQo0C0"}, {"artist": "Aerosmith", "title": "Angel", "id": "WC6lEMYmxR8"}, {"artist": "Lionel Richie", "title": "Endless Love", "id": "eUziaLN7xDc"}, {"artist": "Robbie Williams", "title": "Angels", "id": "luwAMFcc2f8"}, {"artist": "Scorpions", "title": "Wind of Change", "id": "n4RjJKxsamQ"}, {"artist": "Roxette", "title": "Fading Like a Flower", "id": "8fGLiIvKKys"}, {"artist": "Bryan Adams", "title": "Straight from the Heart", "id": "ImCTOtOJyi0"}, {"artist": "Mr. Big", "title": "To Be with You", "id": "76CeedRQHWg"}, {"artist": "Extreme", "title": "More Than Words", "id": "UrIiLvg58SY"}, {"artist": "Lionel Richie", "title": "Stuck on You", "id": "PozM4bs-g7s"}, {"artist": "Adele", "title": "Make You Feel My Love", "id": "9IzKueQ2ZxY"}, {"artist": "Bryan Adams", "title": "(Everything I Do) I Do It for You", "id": "aQh8Bi3aEm8"}, {"artist": "Bon Jovi", "title": "Bed of Roses", "id": "NvR60Wg9R7Q"}, {"artist": "Aerosmith", "title": "Angel", "id": "CBTOGVb_cQg"}, {"artist": "Robbie Williams", "title": "She's the One", "id": "I_xtTwRSKfw"}, {"artist": "Roxette", "title": "It Must Have Been Love", "id": "wp-qNBryyzQ"}, {"artist": "Richard Marx", "title": "Now and Forever", "id": "OeDiK2uy3DU"}, {"artist": "Bryan Adams", "title": "Have You Ever Really Loved a Woman?", "id": "diKIYv8tMC8"}, {"artist": "Chicago", "title": "Hard to Say I'm Sorry", "id": "1A0MPWseJIE"}, {"artist": "Guns N' Roses", "title": "You Could Be Mine", "id": "MXx9S2nDouY"}, {"artist": "Aerosmith", "title": "Crazy", "id": "NMNgbISmF4I"}, {"artist": "Bon Jovi", "title": "I'll Be There for You", "id": "mh8MIp2FOhc"}, {"artist": "Robbie Williams", "title": "Supreme", "id": "ULTtWUZhD9c"}, {"artist": "Whitesnake", "title": "Here I Go Again", "id": "WyF8RHM1OCg"}, {"artist": "Guns N' Roses", "title": "Patience", "id": "ErvgV4P6Fzc"}, {"artist": "Aerosmith", "title": "What It Takes", "id": "CSnuQcFgvDo"}, {"artist": "Bryan Adams", "title": "Cloud Number Nine", "id": "QhO-4cCQSUU"}, {"artist": "Scorpions", "title": "You and I", "id": "5nw0vxba3cE"}, {"artist": "Foreigner", "title": "Waiting for a Girl Like You", "id": "2dWmKSj5HjI"}, {"artist": "Phil Collins", "title": "One More Night", "id": "xNY_ddMxhZE"}, {"artist": "Richard Marx", "title": "Hazard", "id": "gdmHHoI9beM"}, {"artist": "Chris de Burgh", "title": "The Lady in Red", "id": "pJjQ9GmbFEw"}, {"artist": "Bon Jovi", "title": "Thank You for Loving Me", "id": "nddTokI9hHY"}, {"artist": "Scorpions", "title": "Still Loving You", "id": "CjRas1yOWvo"}, {"artist": "Foreigner", "title": "I Want to Know What Love Is", "id": "r3Pr1_v7hsw"}, {"artist": "Whitesnake", "title": "Is This Love", "id": "GOJk0HW_hJw"}, {"artist": "Adele", "title": "Hello", "id": "YQHsXMglC9A"}, {"artist": "Guns N' Roses", "title": "November Rain", "id": "8SbUC-UaAxE"}, {"artist": "Bryan Adams", "title": "Please Forgive Me", "id": "mxVbPEIkfqw"}, {"artist": "Bon Jovi", "title": "This Ain't a Love Song", "id": "-nlDy6h-v9c"}, {"artist": "Scorpions", "title": "Send Me an Angel", "id": "1UUYjd2rjsE"}, {"artist": "Guns N' Roses", "title": "Don't Cry", "id": "zRIbf6JqkNc"}, {"artist": "Lionel Richie", "title": "Say You, Say Me", "id": "9OfoTaLXrUo"}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You", "id": "fRyhqobl0sk"}, {"artist": "Bryan Adams", "title": "Christmas Time (Classic Version)", "id": "amk7AiEI43I"}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You (Official Unreleased Video Footage)", "id": "T_aiaYkcSDo"}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You (Make My Wish Come True Edition)", "id": "aAkMkVFwAoo"}];
-function isoWeekNumber(date){
- const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
- const day=d.getUTCDay()||7; d.setUTCDate(d.getUTCDate()+4-day);
- const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
- return Math.ceil((((d-yearStart)/86400000)+1)/7);
+*{box-sizing:border-box}
+html{min-height:100%;background:#10231e}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+ padding:32px 18px;color:#f5f0e5;text-align:center;
+ font-family:Arial,Helvetica,sans-serif;
+ background:
+ radial-gradient(ellipse at 50% 12%,rgba(106,128,112,.40),transparent 58%),
+ linear-gradient(160deg,#29453b 0%,#1b332b 48%,#101f1b 100%);
 }
-const params=new URLSearchParams(location.search),testMode=params.get('teszthet')==='1';
-const requested=Number.parseInt(params.get('het')||'1',10);
-let selectedWeek=testMode?Math.min(52,Math.max(1,Number.isFinite(requested)?requested:1)):isoWeekNumber(new Date());
-selectedWeek=Math.min(52,Math.max(1,selectedWeek));
-const listen=document.getElementById('listen'),counter=document.getElementById('counter');
+main{width:min(100%,760px)}
+.brand{font-size:12px;letter-spacing:.24em;font-weight:600;color:#c5cec5;margin-bottom:18px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(42px,8vw,54px);line-height:1.1;margin:0 0 12px;font-weight:700;color:#f7f1e7}
+.week{font-size:13px;letter-spacing:.14em;color:#c6cec6;margin-bottom:30px}
+.panel{
+ width:min(100%,520px);margin:0 auto;padding:34px 26px 32px;
+ border:1px solid rgba(220,229,219,.28);border-radius:22px;
+ background:rgba(222,231,221,.075);box-shadow:0 16px 48px rgba(0,0,0,.12);
+ backdrop-filter:blur(4px);
+}
+.panel-label{font-size:14px;font-weight:600;color:#d4d9d1;margin-bottom:34px}
+.dots{font-family:Georgia,serif;font-size:30px;letter-spacing:.18em;line-height:1;margin-bottom:10px}
+.surprise{font-size:16px;color:#d5d9d2;margin-bottom:30px}
+.listen{
+ display:inline-block;padding:17px 27px;border-radius:28px;background:#f7f1e7;color:#172c25;
+ text-decoration:none;font-size:14px;font-weight:700;letter-spacing:.01em;
+ box-shadow:0 2px 6px rgba(0,0,0,.08);transition:background .15s,transform .15s
+}
+.listen:hover{background:#fffaf0;transform:translateY(-1px)}
+.footer{font-family:Georgia,serif;font-size:12px;color:rgba(231,235,226,.65);margin-top:24px}
+#testnav{display:none;align-items:center;justify-content:center;gap:14px;margin:22px auto 0}
+#testnav button{background:rgba(245,240,229,.10);border:1px solid rgba(230,235,225,.42);color:#f5f0e5;border-radius:22px;padding:10px 16px;font-size:12px;letter-spacing:.04em;cursor:pointer}
+#testnav button:disabled{opacity:.3;cursor:default}
+#counter{min-width:48px;font-size:13px;color:#d4d9d1}
+#testlabel{display:none;margin-top:10px;font-size:10px;letter-spacing:.12em;color:rgba(231,235,226,.55)}
+@media(max-width:480px){.panel{padding:30px 18px}.week{margin-bottom:24px}.brand{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="brand">MARJANIEMI · A YEAR IN MUSIC</div>
+ <h1>A hét dala</h1>
+ <div class="week" id="week">2026 · HÉT 50</div>
+ <section class="panel">
+  <div class="panel-label">A hét dala:</div>
+  <div class="dots">•••</div>
+  <div class="surprise">A heti meglepetés</div>
+  <a class="listen" id="listen" href="#" target="_blank" rel="noopener">MEGHALLGATOM</a>
+ </section>
+ <div class="footer">Minden héten új meglepetés. A QR-kód mindig ugyanaz marad.</div>
+ <div id="testnav">
+  <button id="prev" type="button">← ELŐZŐ</button>
+  <span id="counter">1 / 52</span>
+  <button id="next" type="button">KÖVETKEZŐ →</button>
+ </div>
+ <div id="testlabel">TESZTMÓD · HETEK ELLENŐRZÉSE</div>
+</main>
+<script>
+const songs=[{"artist": "Robbie Williams", "title": "Feel", "id": "iy4mXZN1Zzk"}, {"artist": "Lionel Richie", "title": "Hello", "id": "U7Z0qpn_OQs"}, {"artist": "Richard Marx", "title": "Right Here Waiting", "id": "S_E2EHVxNAE"}, {"artist": "Phil Collins", "title": "Against All Odds", "id": "hKVvRnr23nQ"}, {"artist": "Bryan Adams", "title": "Heaven", "id": "3eT464L1YRA"}, {"artist": "Bon Jovi", "title": "Always", "id": "3Axg4TQo0C0"}, {"artist": "Aerosmith", "title": "Angel", "id": "WC6lEMYmxR8"}, {"artist": "Lionel Richie", "title": "Endless Love", "id": "eUziaLN7xDc"}, {"artist": "Robbie Williams", "title": "Angels", "id": "luwAMFcc2f8"}, {"artist": "Scorpions", "title": "Wind of Change", "id": "n4RjJKxsamQ"}, {"artist": "Roxette", "title": "Fading Like a Flower", "id": "8fGLiIvKKys"}, {"artist": "Bryan Adams", "title": "Straight from the Heart", "id": "ImCTOtOJyi0"}, {"artist": "Mr. Big", "title": "To Be with You", "id": "76CeedRQHWg"}, {"artist": "Extreme", "title": "More Than Words", "id": "UrIiLvg58SY"}, {"artist": "Lionel Richie", "title": "Stuck on You", "id": "PozM4bs-g7s"}, {"artist": "Adele", "title": "Make You Feel My Love", "id": "9IzKueQ2ZxY"}, {"artist": "Bryan Adams", "title": "(Everything I Do) I Do It for You", "id": "aQh8Bi3aEm8"}, {"artist": "Bon Jovi", "title": "Bed of Roses", "id": "NvR60Wg9R7Q"}, {"artist": "Aerosmith", "title": "Angel", "id": "CBTOGVb_cQg"}, {"artist": "Robbie Williams", "title": "She's the One", "id": "I_xtTwRSKfw"}, {"artist": "Roxette", "title": "It Must Have Been Love", "id": "wp-qNBryyzQ"}, {"artist": "Richard Marx", "title": "Now and Forever", "id": "OeDiK2uy3DU"}, {"artist": "Bryan Adams", "title": "Have You Ever Really Loved a Woman?", "id": "diKIYv8tMC8"}, {"artist": "Chicago", "title": "Hard to Say I'm Sorry", "id": "1A0MPWseJIE"}, {"artist": "Guns N' Roses", "title": "You Could Be Mine", "id": "MXx9S2nDouY"}, {"artist": "Aerosmith", "title": "Crazy", "id": "NMNgbISmF4I"}, {"artist": "Bon Jovi", "title": "I'll Be There for You", "id": "mh8MIp2FOhc"}, {"artist": "Robbie Williams", "title": "Supreme", "id": "ULTtWUZhD9c"}, {"artist": "Whitesnake", "title": "Here I Go Again", "id": "WyF8RHM1OCg"}, {"artist": "Guns N' Roses", "title": "Patience", "id": "ErvgV4P6Fzc"}, {"artist": "Aerosmith", "title": "What It Takes", "id": "CSnuQcFgvDo"}, {"artist": "Bryan Adams", "title": "Cloud Number Nine", "id": "QhO-4cCQSUU"}, {"artist": "Scorpions", "title": "You and I", "id": "5nw0vxba3cE"}, {"artist": "Foreigner", "title": "Waiting for a Girl Like You", "id": "2dWmKSj5HjI"}, {"artist": "Phil Collins", "title": "One More Night", "id": "xNY_ddMxhZE"}, {"artist": "Richard Marx", "title": "Hazard", "id": "gdmHHoI9beM"}, {"artist": "Chris de Burgh", "title": "The Lady in Red", "id": "pJjQ9GmbFEw"}, {"artist": "Bon Jovi", "title": "Thank You for Loving Me", "id": "nddTokI9hHY"}, {"artist": "Scorpions", "title": "Still Loving You", "id": "CjRas1yOWvo"}, {"artist": "Foreigner", "title": "I Want to Know What Love Is", "id": "r3Pr1_v7hsw"}, {"artist": "Whitesnake", "title": "Is This Love", "id": "GOJk0HW_hJw"}, {"artist": "Adele", "title": "Hello", "id": "YQHsXMglC9A"}, {"artist": "Guns N' Roses", "title": "November Rain", "id": "8SbUC-UaAxE"}, {"artist": "Bryan Adams", "title": "Please Forgive Me", "id": "mxVbPEIkfqw"}, {"artist": "Bon Jovi", "title": "This Ain't a Love Song", "id": "-nlDy6h-v9c"}, {"artist": "Scorpions", "title": "Send Me an Angel", "id": "1UUYjd2rjsE"}, {"artist": "Guns N' Roses", "title": "Don't Cry", "id": "zRIbf6JqkNc"}, {"artist": "Lionel Richie", "title": "Say You, Say Me", "id": "9OfoTaLXrUo"}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You", "id": "fRyhqobl0sk"}, {"artist": "Bryan Adams", "title": "Christmas Time (Classic Version)", "id": "amk7AiEI43I"}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You (Official Unreleased Video Footage)", "id": "T_aiaYkcSDo"}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You (Make My Wish Come True Edition)", "id": "aAkMkVFwAoo"}];
+function isoWeek(date){
+ const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
+ const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);
+ const start=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+ return {year:d.getUTCFullYear(),week:Math.ceil((((d-start)/86400000)+1)/7)};
+}
+const params=new URLSearchParams(location.search);
+const testMode=params.get('teszthet')==='1';
+const current=isoWeek(new Date());
+const asked=Number.parseInt(params.get('het')||String(current.week),10);
+let selectedWeek=testMode?Math.max(1,Math.min(52,Number.isFinite(asked)?asked:current.week)):Math.max(1,Math.min(52,current.week));
+const link=document.getElementById('listen');
 const prev=document.getElementById('prev'),next=document.getElementById('next');
 function render(){
- const song=songs[selectedWeek-1];
- document.getElementById('weekline').textContent='A hét dala: …';
- listen.href='https://www.youtube.com/watch?v='+encodeURIComponent(song.id);
- counter.textContent=selectedWeek+' / 52';prev.disabled=selectedWeek===1;next.disabled=selectedWeek===52;
+ const info=testMode?{year:current.year,week:selectedWeek}:current;
+ document.getElementById('week').textContent=info.year+' · HÉT '+info.week;
+ link.href='https://www.youtube.com/watch?v='+encodeURIComponent(songs[selectedWeek-1].id);
+ document.getElementById('counter').textContent=selectedWeek+' / 52';
+ prev.disabled=selectedWeek===1;next.disabled=selectedWeek===52;
 }
 if(testMode){
  document.getElementById('testnav').style.display='flex';
  document.getElementById('testlabel').style.display='block';
  prev.addEventListener('click',()=>{if(selectedWeek>1){selectedWeek--;render();}});
- next.addEventListener('click',()=>{if(selectedWee
+ next.addEventListener('click',()=>{if(selectedWeek<52){selectedWeek++;render();}});
+}
+render();
+</script>
+</body></html>
