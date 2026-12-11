@@ -25,10 +25,6 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(46px,12vw,76px);l
 .listen{border:0;display:inline-block;padding:15px 25px;border-radius:28px;background:#f7f1e7;color:#172c25;font-size:14px;font-weight:700;cursor:pointer}
 .placeholder{padding:14px}
 .countdowns{display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,34px);margin:22px auto 0;color:#d4dbd2;font-size:clamp(14px,3.2vw,17px);font-weight:600;letter-spacing:.16em;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(220,235,220,.22);opacity:.88}.countdowns span{display:block;min-width:8ch}.countdowns i{display:block;width:1px;height:20px;background:linear-gradient(transparent,rgba(220,235,220,.42),transparent)}
-#testnav{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0}
-#testnav button{background:rgba(245,240,229,.10);border:1px solid rgba(230,235,225,.42);color:#f5f0e5;border-radius:22px;padding:10px 14px;font-size:11px;cursor:pointer}
-#testnav button:disabled{opacity:.3;cursor:default}#counter{min-width:45px;font-size:12px;color:#d4d9d1}
-#testlabel{display:none;margin-top:9px;font-size:9px;letter-spacing:.12em;color:rgba(231,235,226,.55)}
 #heartFX{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:none}
 @media(max-width:380px){.panel{border-radius:16px}.countdowns{gap:12px;letter-spacing:.10em;font-size:13px}.countdowns span{min-width:7ch}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -39,15 +35,14 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(46px,12vw,76px);l
 <h1>52 DAL, AMIT NEM MONDTAM EL NEKED</h1><div class="week" id="week">A HÉT DALA</div>
 <section class="panel"><div class="player-wrap" id="player"><div class="placeholder"><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div></div></section>
 <div class="countdowns" aria-live="off"><span id="animationCountdown">--:--</span><i aria-hidden="true"></i><span id="weekCountdown">--:--:--:--</span></div>
-<div id="testnav"><button id="prev" type="button">← ELŐZŐ</button><span id="counter">1 / 52</span><button id="next" type="button">KÖVETKEZŐ →</button></div>
-<div id="testlabel">TESZTMÓD · HETEK ELLENŐRZÉSE</div>
+
 </main>
 <script>
 const songs=[{"artist": "Robbie Williams", "title": "Feel", "id": "iy4mXZN1Zzk", "duration": 273}, {"artist": "Lionel Richie", "title": "Hello", "id": "U7Z0qpn_OQs", "duration": 247}, {"artist": "Richard Marx", "title": "Right Here Waiting", "id": "S_E2EHVxNAE", "duration": 263}, {"artist": "Phil Collins", "title": "Against All Odds", "id": "hKVvRnr23nQ", "duration": 303}, {"artist": "Bryan Adams", "title": "Heaven", "id": "3eT464L1YRA", "duration": 241}, {"artist": "Bon Jovi", "title": "Always", "id": "3Axg4TQo0C0", "duration": 357}, {"artist": "Aerosmith", "title": "Angel", "id": "WC6lEMYmxR8", "duration": 300}, {"artist": "Lionel Richie", "title": "Endless Love", "id": "eUziaLN7xDc", "duration": 267}, {"artist": "Robbie Williams", "title": "Angels", "id": "luwAMFcc2f8", "duration": 236}, {"artist": "Scorpions", "title": "Wind of Change", "id": "n4RjJKxsamQ", "duration": 283}, {"artist": "Roxette", "title": "Fading Like a Flower", "id": "8fGLiIvKKys", "duration": 235}, {"artist": "Bryan Adams", "title": "Straight from the Heart", "id": "ImCTOtOJyi0", "duration": 209}, {"artist": "Mr. Big", "title": "To Be with You", "id": "76CeedRQHWg", "duration": 203}, {"artist": "Extreme", "title": "More Than Words", "id": "UrIiLvg58SY", "duration": 256}, {"artist": "Lionel Richie", "title": "Stuck on You", "id": "PozM4bs-g7s", "duration": 193}, {"artist": "Adele", "title": "Make You Feel My Love", "id": "9IzKueQ2ZxY", "duration": 213}, {"artist": "Bryan Adams", "title": "(Everything I Do) I Do It for You", "id": "aQh8Bi3aEm8", "duration": 388}, {"artist": "Bon Jovi", "title": "Bed of Roses", "id": "NvR60Wg9R7Q", "duration": 403}, {"artist": "Aerosmith", "title": "Angel", "id": "CBTOGVb_cQg", "duration": 301}, {"artist": "Robbie Williams", "title": "She's the One", "id": "I_xtTwRSKfw", "duration": 259}, {"artist": "Roxette", "title": "It Must Have Been Love", "id": "wp-qNBryyzQ", "duration": 259}, {"artist": "Richard Marx", "title": "Now and Forever", "id": "OeDiK2uy3DU", "duration": 212}, {"artist": "Bryan Adams", "title": "Have You Ever Really Loved a Woman?", "id": "diKIYv8tMC8", "duration": 289}, {"artist": "Elton John", "title": "Your Song", "id": "GlPlfCy1urI", "duration": 228}, {"artist": "REO Speedwagon", "title": "Can't Fight This Feeling", "id": "zpOULjyy-n8", "duration": 290}, {"artist": "Aerosmith", "title": "Crazy", "id": "NMNgbISmF4I", "duration": 374}, {"artist": "Bon Jovi", "title": "I'll Be There for You", "id": "mh8MIp2FOhc", "duration": 345}, {"artist": "Robbie Williams", "title": "Supreme", "id": "ULTtWUZhD9c", "duration": 263}, {"artist": "Chris Isaak", "title": "Wicked Game", "id": "jd-qI62gNJM", "duration": 246}, {"artist": "Guns N' Roses", "title": "Patience", "id": "ErvgV4P6Fzc", "duration": 357}, {"artist": "Queen", "title": "Love of My Life", "id": "_IL77qFKgRw", "duration": 218}, {"artist": "Bryan Adams", "title": "Cloud Number Nine", "id": "QhO-4cCQSUU", "duration": 251}, {"artist": "Scorpions", "title": "You and I", "id": "5nw0vxba3cE", "duration": 247}, {"artist": "Foreigner", "title": "Waiting for a Girl Like You", "id": "2dWmKSj5HjI", "duration": 288}, {"artist": "Phil Collins", "title": "One More Night", "id": "xNY_ddMxhZE", "duration": 288}, {"artist": "The Righteous Brothers", "title": "Unchained Melody", "id": "Zv8czIoAw5w", "duration": 214}, {"artist": "Chris de Burgh", "title": "The Lady in Red", "id": "pJjQ9GmbFEw", "duration": 257}, {"artist": "Bon Jovi", "title": "Thank You for Loving Me", "id": "nddTokI9hHY", "duration": 248}, {"artist": "Scorpions", "title": "Still Loving You", "id": "CjRas1yOWvo", "duration": 232}, {"artist": "Foreigner", "title": "I Want to Know What Love Is", "id": "r3Pr1_v7hsw", "duration": 301}, {"artist": "Whitesnake", "title": "Is This Love", "id": "GOJk0HW_hJw", "duration": 275}, {"artist": "Adele", "title": "Hello", "id": "YQHsXMglC9A", "duration": 367}, {"artist": "Guns N' Roses", "title": "November Rain", "id": "8SbUC-UaAxE", "duration": 557}, {"artist": "Bryan Adams", "title": "Please Forgive Me", "id": "mxVbPEIkfqw", "duration": 313}, {"artist": "Bon Jovi", "title": "This Ain't a Love Song", "id": "-nlDy6h-v9c", "duration": 297}, {"artist": "Scorpions", "title": "Send Me an Angel", "id": "1UUYjd2rjsE", "duration": 269}, {"artist": "Guns N' Roses", "title": "Don't Cry", "id": "zRIbf6JqkNc", "duration": 314}, {"artist": "Lionel Richie", "title": "Say You, Say Me", "id": "9OfoTaLXrUo", "duration": 242}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You", "id": "fRyhqobl0sk", "duration": 242}, {"artist": "Bryan Adams", "title": "Christmas Time (Classic Version)", "id": "amk7AiEI43I", "duration": 308}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You (Official Unreleased Video Footage)", "id": "T_aiaYkcSDo", "duration": 241}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You (Make My Wish Come True Edition)", "id": "aAkMkVFwAoo", "duration": 243}];
 function isoWeek(date){const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const start=new Date(Date.UTC(d.getUTCFullYear(),0,1));return {year:d.getUTCFullYear(),week:Math.ceil((((d-start)/86400000)+1)/7)};}
-const params=new URLSearchParams(location.search),testMode=params.get('teszthet')==='1',current=isoWeek(new Date());
-const asked=Number.parseInt(params.get('het')||String(current.week),10);let selectedWeek=testMode?Math.max(1,Math.min(52,Number.isFinite(asked)?asked:current.week)):Math.max(1,Math.min(52,current.week));
-const player=document.getElementById('player'),prev=document.getElementById('prev'),next=document.getElementById('next');
+const current=isoWeek(new Date());
+let selectedWeek=Math.max(1,Math.min(52,current.week));
+const player=document.getElementById('player');
 /* Két felirat nélküli visszaszámláló: 90 mp az animációig, illetve a következő hétfő 00:00-ig. */
 const animationCountdown=document.getElementById('animationCountdown');
 const weekCountdown=document.getElementById('weekCountdown');
@@ -76,7 +71,7 @@ function updateCountdowns(){
 setInterval(updateCountdowns,250);
 updateCountdowns();
 
-function render(){stopHearts();document.getElementById('week').textContent='A '+selectedWeek+'. HÉT DALA';document.getElementById('counter').textContent=selectedWeek+' / 52';prev.disabled=selectedWeek===1;next.disabled=selectedWeek===52;player.innerHTML='<div class="placeholder"><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div>';document.getElementById('listen').addEventListener('click',startPlayback);}
+function render(){stopHearts();document.getElementById('week').textContent='A '+selectedWeek+'. HÉT DALA';player.innerHTML='<div class="placeholder"><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div>';document.getElementById('listen').addEventListener('click',startPlayback);}
 function startPlayback(){
   const song=songs[selectedWeek-1];
   const id=song.id;
@@ -101,10 +96,6 @@ function startPlayback(){
   player.replaceChildren(frame);
   startHearts();
 }
-prev.addEventListener('click',()=>{if(selectedWeek>1){selectedWeek--;render();}});
-next.addEventListener('click',()=>{if(selectedWeek<52){selectedWeek++;render();}});
-if(testMode){document.getElementById('testlabel').style.display='block';}
-
 /* Szívek: 90 mp után indulnak; a megadott videóhossz előtt 15 mp-cel finálé. */
 const canvas=document.getElementById('heartFX'),ctx=canvas.getContext('2d');
 let W=0,H=0,dpr=1,raf=0,hearts=[],sparks=[],lastFrame=0,lastSongTime=0,spawnCarry=0;
