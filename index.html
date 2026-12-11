@@ -14,13 +14,13 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(46px,12vw,76px);l
 .player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .listen{border:0;display:inline-block;padding:15px 25px;border-radius:28px;background:#f7f1e7;color:#172c25;font-size:14px;font-weight:700;cursor:pointer}
 .placeholder{padding:14px}
-.footer{font-family:Georgia,serif;font-size:11px;line-height:1.5;color:rgba(231,235,226,.65);margin-top:20px}
+.countdowns{display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,34px);margin:22px auto 0;color:#d4dbd2;font-size:clamp(14px,3.2vw,17px);font-weight:600;letter-spacing:.16em;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(220,235,220,.22);opacity:.88}.countdowns span{display:block;min-width:8ch}.countdowns i{display:block;width:1px;height:20px;background:linear-gradient(transparent,rgba(220,235,220,.42),transparent)}
 #testnav{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0}
 #testnav button{background:rgba(245,240,229,.10);border:1px solid rgba(230,235,225,.42);color:#f5f0e5;border-radius:22px;padding:10px 14px;font-size:11px;cursor:pointer}
 #testnav button:disabled{opacity:.3;cursor:default}#counter{min-width:45px;font-size:12px;color:#d4d9d1}
 #testlabel{display:none;margin-top:9px;font-size:9px;letter-spacing:.12em;color:rgba(231,235,226,.55)}
 #heartFX{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;display:none}
-@media(max-width:380px){.panel{border-radius:16px}.footer{margin-top:15px}}
+@media(max-width:380px){.panel{border-radius:16px}.countdowns{gap:12px;letter-spacing:.10em;font-size:13px}.countdowns span{min-width:7ch}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head>
 <body>
@@ -28,7 +28,7 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(46px,12vw,76px);l
 <main>
 <h1>YEAR IN MUSIC</h1><div class="week" id="week">A HÉT DALA</div>
 <section class="panel"><div class="player-wrap" id="player"><div class="placeholder"><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div></div></section>
-<div class="footer">Minden héten új meglepetés. A QR-kód mindig ugyanaz marad.</div>
+<div class="countdowns" aria-live="off"><span id="animationCountdown">--:--</span><i aria-hidden="true"></i><span id="weekCountdown">--:--:--:--</span></div>
 <div id="testnav"><button id="prev" type="button">← ELŐZŐ</button><span id="counter">1 / 52</span><button id="next" type="button">KÖVETKEZŐ →</button></div>
 <div id="testlabel">TESZTMÓD · HETEK ELLENŐRZÉSE</div>
 </main>
@@ -38,6 +38,34 @@ function isoWeek(date){const d=new Date(Date.UTC(date.getFullYear(),date.getMont
 const params=new URLSearchParams(location.search),testMode=params.get('teszthet')==='1',current=isoWeek(new Date());
 const asked=Number.parseInt(params.get('het')||String(current.week),10);let selectedWeek=testMode?Math.max(1,Math.min(52,Number.isFinite(asked)?asked:current.week)):Math.max(1,Math.min(52,current.week));
 const player=document.getElementById('player'),prev=document.getElementById('prev'),next=document.getElementById('next');
+/* Két felirat nélküli visszaszámláló: 90 mp az animációig, illetve a következő hétfő 00:00-ig. */
+const animationCountdown=document.getElementById('animationCountdown');
+const weekCountdown=document.getElementById('weekCountdown');
+let animationDeadline=null,animationStartedOnce=false;
+function pad2(n){return String(n).padStart(2,'0');}
+function formatClock(ms){
+  const total=Math.max(0,Math.ceil(ms/1000));
+  return pad2(Math.floor(total/60))+':'+pad2(total%60);
+}
+function formatWeek(ms){
+  const total=Math.max(0,Math.ceil(ms/1000));
+  const days=Math.floor(total/86400),hours=Math.floor((total%86400)/3600);
+  const minutes=Math.floor((total%3600)/60),seconds=total%60;
+  return pad2(days)+':'+pad2(hours)+':'+pad2(minutes)+':'+pad2(seconds);
+}
+function nextMonday(){
+  const now=new Date(),target=new Date(now);
+  const days=(8-now.getDay())%7 || 7;
+  target.setDate(now.getDate()+days);target.setHours(0,0,0,0);
+  return target;
+}
+function updateCountdowns(){
+  animationCountdown.textContent=animationDeadline===null?(animationStartedOnce?'00:00':'--:--'):formatClock(animationDeadline-Date.now());
+  weekCountdown.textContent=formatWeek(nextMonday()-Date.now());
+}
+setInterval(updateCountdowns,250);
+updateCountdowns();
+
 function render(){stopHearts();document.getElementById('week').textContent='A '+selectedWeek+'. HÉT DALA';document.getElementById('counter').textContent=selectedWeek+' / 52';prev.disabled=selectedWeek===1;next.disabled=selectedWeek===52;player.innerHTML='<div class="placeholder"><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div>';document.getElementById('listen').addEventListener('click',startPlayback);}
 function startPlayback(){
   const id=songs[selectedWeek-1].id;
@@ -91,16 +119,18 @@ function drawHeart(h,alpha=1){
   ctx.lineWidth=1;ctx.strokeStyle='#ff9aaa';ctx.stroke();ctx.restore();
 }
 function stopHearts(){
+  animationDeadline=null;animationStartedOnce=false;if(animationCountdown)animationCountdown.textContent='--:--';
   animationActive=false;playerIsPlaying=false;finaleActive=false;
   if(heartDelayTimer!==null){clearTimeout(heartDelayTimer);heartDelayTimer=null;}
   cancelAnimationFrame(raf);hearts=[];sparks=[];ctx.clearRect(0,0,W,H);canvas.style.display='none';
 }
 function startHearts(){
   stopHearts();
+  animationStartedOnce=false;animationDeadline=Date.now()+90000;updateCountdowns();
   playerIsPlaying=true;lastSongTime=0;spawnCarry=0;
   /* Az első 90 másodpercben nincs animációs ciklus, így a videó lejátszását sem terheli. */
   heartDelayTimer=setTimeout(()=>{
-    heartDelayTimer=null;
+    heartDelayTimer=null;animationDeadline=null;animationStartedOnce=true;animationCountdown.textContent='00:00';
     if(!playerIsPlaying)return;
     animationActive=true;heartAnimationStarted=performance.now();
     lastFrame=heartAnimationStarted;canvas.style.display='block';
