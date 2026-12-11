@@ -57,7 +57,7 @@ if(testMode){document.getElementById('testlabel').style.display='block';}
 /* Szívek: 90 mp után indulnak; a dal valódi végén tűzijátékként eltűnnek. */
 const canvas=document.getElementById('heartFX'),ctx=canvas.getContext('2d');
 let W=0,H=0,dpr=1,raf=0,hearts=[],sparks=[],lastFrame=0,lastSongTime=0,spawnCarry=0;
-let animationActive=false,finaleActive=false,finaleStarted=0,playerIsPlaying=false;
+let animationActive=false,finaleActive=false,finaleStarted=0,playerIsPlaying=false,heartDelayTimer=null,heartAnimationStarted=0;
 function resize(){
   dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
   canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';
@@ -92,12 +92,20 @@ function drawHeart(h,alpha=1){
 }
 function stopHearts(){
   animationActive=false;playerIsPlaying=false;finaleActive=false;
-  cancelAnimationFrame(raf);hearts=[];sparks=[];canvas.style.display='none';
+  if(heartDelayTimer!==null){clearTimeout(heartDelayTimer);heartDelayTimer=null;}
+  cancelAnimationFrame(raf);hearts=[];sparks=[];ctx.clearRect(0,0,W,H);canvas.style.display='none';
 }
 function startHearts(){
-  stopHearts();animationActive=true;playerIsPlaying=true;
-  lastFrame=performance.now();lastSongTime=0;spawnCarry=0;
-  canvas.style.display='none';raf=requestAnimationFrame(heartFrame);
+  stopHearts();
+  playerIsPlaying=true;lastSongTime=0;spawnCarry=0;
+  /* Az első 90 másodpercben nincs animációs ciklus, így a videó lejátszását sem terheli. */
+  heartDelayTimer=setTimeout(()=>{
+    heartDelayTimer=null;
+    if(!playerIsPlaying)return;
+    animationActive=true;heartAnimationStarted=performance.now();
+    lastFrame=heartAnimationStarted;canvas.style.display='block';
+    raf=requestAnimationFrame(heartFrame);
+  },90000);
 }
 function finishHearts(){
   if(!animationActive||finaleActive)return;
@@ -123,15 +131,11 @@ function drawSparks(dt){
 function heartFrame(now){
   if(!animationActive)return;
   const dt=Math.min(50,now-lastFrame);lastFrame=now;
-  let songTime=lastSongTime;
-  try{if(ytPlayer&&playerIsPlaying)songTime=ytPlayer.getCurrentTime()||lastSongTime;}catch(e){}
-  lastSongTime=Math.max(lastSongTime,songTime);
+  const elapsed=(now-heartAnimationStarted)/1000;
   ctx.clearRect(0,0,W,H);
 
-  /* A tényleges lejátszási időt figyeli, ezért szüneteltetéskor a 90 mp-es várakozás is megáll. */
-  if(playerIsPlaying&&songTime>=90){
-    canvas.style.display='block';
-    const progress=Math.min(1,(songTime-90)/150);
+  if(playerIsPlaying){
+    const progress=Math.min(1,elapsed/150);
     const heartsPerSecond=.35+progress*1.45;
     spawnCarry+=heartsPerSecond*(dt/1000);
     while(spawnCarry>=1){spawnHeart(false);spawnCarry-=1;}
