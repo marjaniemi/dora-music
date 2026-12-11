@@ -7,15 +7,16 @@
 *{box-sizing:border-box}html{min-height:100%;background:#10231e}
 body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,32px) 14px;color:#f5f0e5;text-align:center;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 12%,rgba(106,128,112,.40),transparent 58%),linear-gradient(160deg,#29453b 0%,#1b332b 48%,#101f1b 100%)}
 main{width:min(100%,760px);margin:auto;position:relative;z-index:1}
-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(46px,12vw,76px);line-height:1.02;letter-spacing:.015em;margin:0 0 12px;font-weight:700;color:#f7f1e7}
-.week{font-size:13px;letter-spacing:.15em;color:#c6cec6;margin-bottom:clamp(18px,5vw,28px)}
+.brand{font-size:clamp(10px,2.4vw,13px);letter-spacing:.25em;font-weight:600;color:#d4dbd2;margin-bottom:15px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(37px,10vw,54px);line-height:1.08;margin:0 0 10px;font-weight:700;color:#f7f1e7}
+.week{font-size:12px;letter-spacing:.13em;color:#c6cec6;margin-bottom:clamp(18px,5vw,28px)}
 .panel{width:min(100%,560px);margin:0 auto;padding:clamp(16px,4vw,25px) clamp(12px,4vw,24px);border:1px solid rgba(220,229,219,.28);border-radius:20px;background:rgba(222,231,221,.075);box-shadow:0 16px 48px rgba(0,0,0,.12);backdrop-filter:blur(4px)}
 .player-wrap{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:12px;background:rgba(0,0,0,.24);display:grid;place-items:center}
 .player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .listen{border:0;display:inline-block;padding:15px 25px;border-radius:28px;background:#f7f1e7;color:#172c25;font-size:14px;font-weight:700;cursor:pointer}
-.placeholder{padding:14px}
+.placeholder{padding:14px}.surprise{font-size:14px;color:#d5d9d2;margin:0 0 16px}
 .footer{font-family:Georgia,serif;font-size:11px;line-height:1.5;color:rgba(231,235,226,.65);margin-top:20px}
-#testnav{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0}
+#testnav{display:none;align-items:center;justify-content:center;gap:12px;margin:18px auto 0}
 #testnav button{background:rgba(245,240,229,.10);border:1px solid rgba(230,235,225,.42);color:#f5f0e5;border-radius:22px;padding:10px 14px;font-size:11px;cursor:pointer}
 #testnav button:disabled{opacity:.3;cursor:default}#counter{min-width:45px;font-size:12px;color:#d4d9d1}
 #testlabel{display:none;margin-top:9px;font-size:9px;letter-spacing:.12em;color:rgba(231,235,226,.55)}
@@ -26,167 +27,42 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(46px,12vw,76px);l
 <body>
 <canvas id="heartFX" aria-hidden="true"></canvas>
 <main>
-<h1>YEAR IN MUSIC</h1><div class="week" id="week"></div>
-<section class="panel"><div class="player-wrap" id="player"><div class="placeholder"><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div></div></section>
+<div class="brand">YEAR IN MUSIC</div><h1>A hét dala</h1><div class="week" id="week"></div>
+<section class="panel"><div class="player-wrap" id="player"><div class="placeholder"><div class="surprise">A heti meglepetés</div><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div></div></section>
 <div class="footer">Minden héten új meglepetés. A QR-kód mindig ugyanaz marad.</div>
 <div id="testnav"><button id="prev" type="button">← ELŐZŐ</button><span id="counter">1 / 52</span><button id="next" type="button">KÖVETKEZŐ →</button></div>
 <div id="testlabel">TESZTMÓD · HETEK ELLENŐRZÉSE</div>
 </main>
-<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const songs=[{"artist": "Robbie Williams", "title": "Feel", "id": "iy4mXZN1Zzk"}, {"artist": "Lionel Richie", "title": "Hello", "id": "U7Z0qpn_OQs"}, {"artist": "Richard Marx", "title": "Right Here Waiting", "id": "S_E2EHVxNAE"}, {"artist": "Phil Collins", "title": "Against All Odds", "id": "hKVvRnr23nQ"}, {"artist": "Bryan Adams", "title": "Heaven", "id": "3eT464L1YRA"}, {"artist": "Bon Jovi", "title": "Always", "id": "3Axg4TQo0C0"}, {"artist": "Aerosmith", "title": "Angel", "id": "WC6lEMYmxR8"}, {"artist": "Lionel Richie", "title": "Endless Love", "id": "eUziaLN7xDc"}, {"artist": "Robbie Williams", "title": "Angels", "id": "luwAMFcc2f8"}, {"artist": "Scorpions", "title": "Wind of Change", "id": "n4RjJKxsamQ"}, {"artist": "Roxette", "title": "Fading Like a Flower", "id": "8fGLiIvKKys"}, {"artist": "Bryan Adams", "title": "Straight from the Heart", "id": "ImCTOtOJyi0"}, {"artist": "Mr. Big", "title": "To Be with You", "id": "76CeedRQHWg"}, {"artist": "Extreme", "title": "More Than Words", "id": "UrIiLvg58SY"}, {"artist": "Lionel Richie", "title": "Stuck on You", "id": "PozM4bs-g7s"}, {"artist": "Adele", "title": "Make You Feel My Love", "id": "9IzKueQ2ZxY"}, {"artist": "Bryan Adams", "title": "(Everything I Do) I Do It for You", "id": "aQh8Bi3aEm8"}, {"artist": "Bon Jovi", "title": "Bed of Roses", "id": "NvR60Wg9R7Q"}, {"artist": "Aerosmith", "title": "Angel", "id": "CBTOGVb_cQg"}, {"artist": "Robbie Williams", "title": "She's the One", "id": "I_xtTwRSKfw"}, {"artist": "Roxette", "title": "It Must Have Been Love", "id": "wp-qNBryyzQ"}, {"artist": "Richard Marx", "title": "Now and Forever", "id": "OeDiK2uy3DU"}, {"artist": "Bryan Adams", "title": "Have You Ever Really Loved a Woman?", "id": "diKIYv8tMC8"}, {"artist": "Chicago", "title": "Hard to Say I'm Sorry", "id": "1A0MPWseJIE"}, {"artist": "Guns N' Roses", "title": "You Could Be Mine", "id": "MXx9S2nDouY"}, {"artist": "Aerosmith", "title": "Crazy", "id": "NMNgbISmF4I"}, {"artist": "Bon Jovi", "title": "I'll Be There for You", "id": "mh8MIp2FOhc"}, {"artist": "Robbie Williams", "title": "Supreme", "id": "ULTtWUZhD9c"}, {"artist": "Whitesnake", "title": "Here I Go Again", "id": "WyF8RHM1OCg"}, {"artist": "Guns N' Roses", "title": "Patience", "id": "ErvgV4P6Fzc"}, {"artist": "Aerosmith", "title": "What It Takes", "id": "CSnuQcFgvDo"}, {"artist": "Bryan Adams", "title": "Cloud Number Nine", "id": "QhO-4cCQSUU"}, {"artist": "Scorpions", "title": "You and I", "id": "5nw0vxba3cE"}, {"artist": "Foreigner", "title": "Waiting for a Girl Like You", "id": "2dWmKSj5HjI"}, {"artist": "Phil Collins", "title": "One More Night", "id": "xNY_ddMxhZE"}, {"artist": "Richard Marx", "title": "Hazard", "id": "gdmHHoI9beM"}, {"artist": "Chris de Burgh", "title": "The Lady in Red", "id": "pJjQ9GmbFEw"}, {"artist": "Bon Jovi", "title": "Thank You for Loving Me", "id": "nddTokI9hHY"}, {"artist": "Scorpions", "title": "Still Loving You", "id": "CjRas1yOWvo"}, {"artist": "Foreigner", "title": "I Want to Know What Love Is", "id": "r3Pr1_v7hsw"}, {"artist": "Whitesnake", "title": "Is This Love", "id": "GOJk0HW_hJw"}, {"artist": "Adele", "title": "Hello", "id": "YQHsXMglC9A"}, {"artist": "Guns N' Roses", "title": "November Rain", "id": "8SbUC-UaAxE"}, {"artist": "Bryan Adams", "title": "Please Forgive Me", "id": "mxVbPEIkfqw"}, {"artist": "Bon Jovi", "title": "This Ain't a Love Song", "id": "-nlDy6h-v9c"}, {"artist": "Scorpions", "title": "Send Me an Angel", "id": "1UUYjd2rjsE"}, {"artist": "Guns N' Roses", "title": "Don't Cry", "id": "zRIbf6JqkNc"}, {"artist": "Lionel Richie", "title": "Say You, Say Me", "id": "9OfoTaLXrUo"}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You", "id": "fRyhqobl0sk"}, {"artist": "Bryan Adams", "title": "Christmas Time (Classic Version)", "id": "amk7AiEI43I"}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You (Official Unreleased Video Footage)", "id": "T_aiaYkcSDo"}, {"artist": "Mariah Carey", "title": "All I Want for Christmas Is You (Make My Wish Come True Edition)", "id": "aAkMkVFwAoo"}];
 function isoWeek(date){const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const start=new Date(Date.UTC(d.getUTCFullYear(),0,1));return {year:d.getUTCFullYear(),week:Math.ceil((((d-start)/86400000)+1)/7)};}
 const params=new URLSearchParams(location.search),testMode=params.get('teszthet')==='1',current=isoWeek(new Date());
 const asked=Number.parseInt(params.get('het')||String(current.week),10);let selectedWeek=testMode?Math.max(1,Math.min(52,Number.isFinite(asked)?asked:current.week)):Math.max(1,Math.min(52,current.week));
 const player=document.getElementById('player'),prev=document.getElementById('prev'),next=document.getElementById('next');
-function render(){stopHearts();if(ytPlayer){try{ytPlayer.destroy();}catch(e){}ytPlayer=null;}pendingVideoId=null;document.getElementById('week').textContent='A '+selectedWeek+'. HÉT DALA';document.getElementById('counter').textContent=selectedWeek+' / 52';prev.disabled=selectedWeek===1;next.disabled=selectedWeek===52;player.innerHTML='<div class="placeholder"><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div>';document.getElementById('listen').addEventListener('click',startPlayback);}
-let ytPlayer=null, pendingVideoId=null, youtubeApiReady=!!(window.YT&&YT.Player);
-window.onYouTubeIframeAPIReady=function(){youtubeApiReady=true;if(pendingVideoId)createYouTubePlayer(pendingVideoId);};
-if(window.YT&&YT.Player)youtubeApiReady=true;
-function createYouTubePlayer(videoId){
-  pendingVideoId=null;
-  if(ytPlayer){try{ytPlayer.destroy();}catch(e){} ytPlayer=null;}
-  const mount=document.createElement('div');
-  mount.id='youtube-player';
-  mount.style.position='absolute';mount.style.inset='0';
-  player.replaceChildren(mount);
-  ytPlayer=new YT.Player('youtube-player',{
-    width:'100%',height:'100%',videoId,
-    playerVars:{autoplay:1,rel:0,playsinline:1,enablejsapi:1},
-    events:{
-      onReady:function(event){event.target.playVideo();},
-      onStateChange:function(event){
-        if(event.data===YT.PlayerState.PLAYING){startHearts();}
-        else if(event.data===YT.PlayerState.ENDED){finishHearts();}
-      }
-    }
-  });
-}
-function startPlayback(){
-  const id=songs[selectedWeek-1].id;
-  stopHearts();
-  if(window.YT&&YT.Player){youtubeApiReady=true;createYouTubePlayer(id);return;}
-  /* Fallback: the click itself creates the autoplay iframe, preserving the mobile user gesture. */
-  const frame=document.createElement('iframe');
-  frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1';
-  frame.title='A hét dala';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;
-  player.replaceChildren(frame);
-  canvas.style.display='none';
-}
-prev.addEventListener('click',()=>{if(selectedWeek>1){selectedWeek--;render();}});
-next.addEventListener('click',()=>{if(selectedWeek<52){selectedWeek++;render();}});
-if(testMode){document.getElementById('testlabel').style.display='block';}
+function render(){const info=testMode?{year:current.year,week:selectedWeek}:current;document.getElementById('week').textContent='A '+selectedWeek+'. HÉT DALA';document.getElementById('counter').textContent=selectedWeek+' / 52';prev.disabled=selectedWeek===1;next.disabled=selectedWeek===52;player.innerHTML='<div class="placeholder"><div class="surprise">A heti meglepetés</div><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div>';document.getElementById('listen').addEventListener('click',startPlayback);}
+function startPlayback(){const id=songs[selectedWeek-1].id;const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0';frame.title='A hét dala';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;player.replaceChildren(frame);startHearts();}
+if(testMode){document.getElementById('testnav').style.display='flex';document.getElementById('testlabel').style.display='block';prev.addEventListener('click',()=>{if(selectedWeek>1){selectedWeek--;render();}});next.addEventListener('click',()=>{if(selectedWeek<52){selectedWeek++;render();}});}
 render();
 
-/* Szívek: 90 mp után indulnak; a dal valódi végén tűzijátékként eltűnnek. */
+/* Szándékosan giccses, fokozatos szívecskés finálé – a zene indításakor indul. */
 const canvas=document.getElementById('heartFX'),ctx=canvas.getContext('2d');
-let W=0,H=0,dpr=1,raf=0,hearts=[],sparks=[],lastFrame=0,lastSongTime=0,spawnCarry=0;
-let animationActive=false,finaleActive=false,finaleStarted=0,playerIsPlaying=false;
-function resize(){
-  dpr=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
-  canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-}
-function heartPath(x,y,s){
-  ctx.beginPath();ctx.moveTo(x,y+s*.35);
-  ctx.bezierCurveTo(x-s*1.1,y-s*.35,x-s*.65,y-s*.95,x,y-s*.35);
-  ctx.bezierCurveTo(x+s*.65,y-s*.95,x+s*1.1,y-s*.35,x,y+s*.35);
-}
-function burst(x,y,n=26,power=3.5){
-  for(let i=0;i<n;i++){
-    const a=Math.PI*2*i/n+(Math.random()-.5)*.24;
-    const speed=power*(.45+Math.random());
-    sparks.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
-      life:0,max:45+Math.random()*45,size:1+Math.random()*2.8,
-      color:Math.random()<.22?'#fff2c7':'#ff3657'});
-  }
-}
-function spawnHeart(big=false){
-  const size=big?17+Math.random()*13:5+Math.random()*12;
-  hearts.push({x:Math.random()*W,y:H+size+5,size,
-    vx:(Math.random()-.5)*.7,vy:-(.55+Math.random()*1.25),
-    rot:Math.random()*Math.PI*2,spin:(Math.random()-.5)*.055,
-    age:0,max:230+Math.random()*180,big,popped:false});
-}
-function drawHeart(h,alpha=1){
-  ctx.save();ctx.translate(h.x,h.y);ctx.rotate(h.rot);ctx.globalAlpha=alpha;
-  heartPath(0,0,h.size);ctx.fillStyle=h.big?'#f21b40':'#e92746';
-  ctx.shadowColor='#ff3154';ctx.shadowBlur=h.big?22:12;ctx.fill();
-  ctx.lineWidth=1;ctx.strokeStyle='#ff9aaa';ctx.stroke();ctx.restore();
-}
-function stopHearts(){
-  animationActive=false;playerIsPlaying=false;finaleActive=false;
-  cancelAnimationFrame(raf);hearts=[];sparks=[];canvas.style.display='none';
-}
-function startHearts(){
-  stopHearts();animationActive=true;playerIsPlaying=true;
-  lastFrame=performance.now();lastSongTime=0;spawnCarry=0;
-  canvas.style.display='none';raf=requestAnimationFrame(heartFrame);
-}
-function finishHearts(){
-  if(!animationActive||finaleActive)return;
-  playerIsPlaying=false;finaleActive=true;finaleStarted=performance.now();
-  canvas.style.display='block';
-  /* Minden még látható szív külön kis tűzijátékká robban. */
-  for(const h of hearts) burst(h.x,h.y,18+Math.floor(Math.random()*22),3+Math.random()*2);
-  hearts=[];
-  lastFrame=performance.now();
-  cancelAnimationFrame(raf);raf=requestAnimationFrame(finaleFrame);
-}
-function drawSparks(dt){
-  const step=Math.min(2,dt/16.67);
-  sparks=sparks.filter(p=>p.life<p.max);
-  for(const p of sparks){
-    p.x+=p.vx*step;p.y+=p.vy*step;p.vy+=.035*step;p.vx*=Math.pow(.985,step);p.life+=step;
-    ctx.globalAlpha=Math.max(0,1-p.life/p.max);ctx.fillStyle=p.color;
-    ctx.shadowColor=p.color;ctx.shadowBlur=10;ctx.beginPath();
-    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();
-  }
-  ctx.globalAlpha=1;ctx.shadowBlur=0;
-}
-function heartFrame(now){
-  if(!animationActive)return;
-  const dt=Math.min(50,now-lastFrame);lastFrame=now;
-  let songTime=lastSongTime;
-  try{if(ytPlayer&&playerIsPlaying)songTime=ytPlayer.getCurrentTime()||lastSongTime;}catch(e){}
-  lastSongTime=Math.max(lastSongTime,songTime);
-  ctx.clearRect(0,0,W,H);
-
-  /* A tényleges lejátszási időt figyeli, ezért szüneteltetéskor a 90 mp-es várakozás is megáll. */
-  if(playerIsPlaying&&songTime>=90){
-    canvas.style.display='block';
-    const progress=Math.min(1,(songTime-90)/150);
-    const heartsPerSecond=.35+progress*1.45;
-    spawnCarry+=heartsPerSecond*(dt/1000);
-    while(spawnCarry>=1){spawnHeart(false);spawnCarry-=1;}
-    /* Ritkábban nagy, ragyogó szív érkezik, majd apró szívekre robban. */
-    const bigChance=(.018+progress*.025)*(dt/16.67);
-    if(Math.random()<bigChance)spawnHeart(true);
-  }
-
-  const step=Math.min(2,dt/16.67);
-  hearts=hearts.filter(h=>h.age<h.max&&!h.popped);
-  for(const h of hearts){
-    h.x+=h.vx*step;h.y+=h.vy*step;h.rot+=h.spin*step;h.age+=step;
-    if(h.big&&h.age>75){
-      h.popped=true;burst(h.x,h.y,30+Math.floor(Math.random()*20),2.7+Math.random()*1.8);
-    }else{
-      const fade=Math.min(1,(h.max-h.age)/35);
-      drawHeart(h,Math.max(0,fade));
-    }
-  }
-  drawSparks(dt);
-  raf=requestAnimationFrame(heartFrame);
-}
-function finaleFrame(now){
-  const dt=Math.min(50,now-lastFrame);lastFrame=now;
-  ctx.clearRect(0,0,W,H);drawSparks(dt);
-  if(now-finaleStarted>4200||sparks.length===0){
-    cancelAnimationFrame(raf);ctx.clearRect(0,0,W,H);
-    canvas.style.display='none';finaleActive=false;animationActive=false;
-    sparks=[];return;
-  }
-  raf=requestAnimationFrame(finaleFrame);
-}
-window.addEventListener('resize',resize);resize();
+let W=0,H=0,dpr=1,startedAt=0,raf=0,hearts=[],sparks=[],heartTargets=[];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);makeTargets();}
+function heartPath(x,y,s){ctx.beginPath();ctx.moveTo(x,y+s*.35);ctx.bezierCurveTo(x-s*1.1,y-s*.35,x-s*.65,y-s*.95,x,y-s*.35);ctx.bezierCurveTo(x+s*.65,y-s*.95,x+s*1.1,y-s*.35,x,y+s*.35);}
+function makeTargets(){heartTargets=[];const scale=Math.min(W,H)*.25,cx=W/2,cy=H*.48;for(let i=0;i<180;i++){const t=Math.random()*Math.PI*2;const x=16*Math.pow(Math.sin(t),3);const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);heartTargets.push({x:cx+x*scale/18,y:cy-y*scale/18});}}
+function spawnHeart(big=false){const size=3+Math.random()*(big?14:10);hearts.push({x:Math.random()*W,y:H+20,size,vy:-(.5+Math.random()*1.8),vx:(Math.random()-.5)*.8,rot:Math.random()*6.28,spin:(Math.random()-.5)*.07,life:0,max:180+Math.random()*180,pop:false});}
+function burst(x,y,n=24){for(let i=0;i<n;i++){const a=Math.PI*2*i/n+(Math.random()-.5)*.2,s=1+Math.random()*4;sparks.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0,max:35+Math.random()*35,size:1+Math.random()*3});}}
+function drawHeart(h,alpha=1){ctx.save();ctx.translate(h.x,h.y);ctx.rotate(h.rot);ctx.globalAlpha=alpha;heartPath(0,0,h.size);ctx.fillStyle='#ed1737';ctx.shadowColor='#ff3154';ctx.shadowBlur=12;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle='#ff9aaa';ctx.stroke();ctx.restore();}
+function frame(){const elapsed=(performance.now()-startedAt)/1000;ctx.clearRect(0,0,W,H);
+ let rate=elapsed<12?.025:elapsed<30?.12:elapsed<48?.48:elapsed<65?.75:1.1;
+ if(Math.random()<rate)spawnHeart(elapsed>30);
+ if(elapsed>48&&elapsed<66&&Math.random()<.45){const target=heartTargets[Math.floor(Math.random()*heartTargets.length)];hearts.push({x:Math.random()*W,y:H+10,size:3+Math.random()*6,tx:target.x,ty:target.y,vy:-2,vx:0,rot:Math.random()*6,spin:.03,life:0,max:90,pop:false,forming:true});}
+ hearts=hearts.filter(h=>h.life++<h.max);
+ for(const h of hearts){if(h.forming&&elapsed>52){h.x+=(h.tx-h.x)*.045;h.y+=(h.ty-h.y)*.045;}else{h.x+=h.vx;h.y+=h.vy;}h.rot+=h.spin;if(!h.pop&&h.life>h.max*.75&&Math.random()<.018){h.pop=true;burst(h.x,h.y,10);}if(!h.pop)drawHeart(h,Math.min(1,(h.max-h.life)/30+.2));}
+ if(elapsed>65){const intensity=elapsed>78?.16:.045;if(Math.random()<intensity){const x=Math.random()*W,y=H*(.15+Math.random()*.55);burst(x,y,30+Math.floor(Math.random()*25));}if(elapsed>72){ctx.save();ctx.globalAlpha=.75;ctx.font='bold '+Math.floor(Math.min(W,H)*.34)+'px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#ff1744';ctx.shadowBlur=25;ctx.fillStyle='#ed1737';ctx.fillText('♥',W/2,H*.49);ctx.restore();}}
+ sparks=sparks.filter(p=>p.life++<p.max);
+ for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.985;ctx.globalAlpha=1-p.life/p.max;ctx.fillStyle=p.life%3?'#ff3657':'#fff2c7';ctx.shadowColor='#ff2c50';ctx.shadowBlur=10;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();}
+ ctx.globalAlpha=1;ctx.shadowBlur=0;raf=requestAnimationFrame(frame);}
+function startHearts(){cancelAnimationFrame(raf);hearts=[];sparks=[];startedAt=performance.now();canvas.style.display='block';resize();frame();}
+addEventListener('resize',resize);
 </script></body></html>
