@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251f"><title>A hét dala – Marjaniemi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;
+font-family:Georgia,serif;color:#f7f2e8;background:radial-gradient(ellipse at 50% 0%,#526b61,transparent 55%),linear-gradient(160deg,#17251f,#101916 70%)}
+main{width:min(100%,520px);text-align:center}.eyebrow,.week,.artist,.foot{font-family:system-ui,sans-serif}
+.eyebrow{font-size:12px;letter-spacing:.24em;opacity:.76}h1{font-size:clamp(34px,8vw,48px);margin:18px 0 8px}
+.week{font-size:13px;letter-spacing:.12em;opacity:.72;margin-bottom:30px}
+.card{padding:34px 24px;border:1px solid #ffffff33;border-radius:22px;background:#ffffff12;box-shadow:0 18px 60px #0004}
+.label{font:600 14px system-ui;opacity:.8}.song{font-size:clamp(25px,6vw,36px);margin:14px 0 8px}
+.artist{font-size:17px;opacity:.82}a{display:inline-block;margin-top:30px;padding:15px 25px;border-radius:999px;background:#f7f2e8;color:#17251f;text-decoration:none;font:700 14px system-ui}
+.foot{margin-top:24px;font-size:12px;opacity:.58}
+</style></head><body><main>
+<div class="eyebrow">MARJANIEMI · A YEAR IN MUSIC</div><h1>A hét dala</h1><div class="week" id="week"></div>
+<section class="card" aria-live="polite"><div class="label">A hét dala:</div><div class="song" id="title">…</div>
+<div class="artist" id="artist">A heti meglepetés</div><a id="listen" target="_blank" rel="noopener">MEGHALLGATOM</a></section>
+<div class="foot">Minden héten új meglepetés. A QR-kód mindig ugyanaz marad.</div></main>
+<script>
+const playlistId="PLG39rh1sfZ_8";
+const songs=[
+{artist: "Robbie Williams", title: "Feel"},
+{artist: "Lionel Richie", title: "Hello"},
+{artist: "Richard Marx", title: "Right Here Waiting"},
+{artist: "Phil Collins", title: "Against All Odds"},
+{artist: "Bryan Adams", title: "Heaven"},
+{artist: "Bon Jovi", title: "Always"},
+{artist: "Aerosmith", title: "I Don't Want to Miss a Thing"},
+{artist: "Lionel Richie", title: "Endless Love"},
+{artist: "Robbie Williams", title: "Angels"},
+{artist: "Scorpions", title: "Wind of Change"},
+{artist: "Roxette", title: "Fading Like a Flower"},
+{artist: "Bryan Adams", title: "Straight from the Heart"},
+{artist: "Mr. Big", title: "To Be with You"},
+{artist: "Extreme", title: "More Than Words"},
+{artist: "Lionel Richie", title: "Stuck on You"},
+{artist: "Adele", title: "Make You Feel My Love"},
+{artist: "Bryan Adams", title: "(Everything I Do) I Do It for You"},
+{artist: "Bon Jovi", title: "Bed of Roses"},
+{artist: "Aerosmith", title: "Angel"},
+{artist: "Robbie Williams", title: "She's the One"},
+{artist: "Roxette", title: "It Must Have Been Love"},
+{artist: "Richard Marx", title: "Now and Forever"},
+{artist: "Bryan Adams", title: "Have You Ever Really Loved a Woman?"},
+{artist: "Chicago", title: "Hard to Say I'm Sorry"},
+{artist: "Guns N' Roses", title: "You Could Be Mine"},
+{artist: "Aerosmith", title: "Crazy"},
+{artist: "Bon Jovi", title: "I'll Be There for You"},
+{artist: "Robbie Williams", title: "Supreme"},
+{artist: "Whitesnake", title: "Here I Go Again"},
+{artist: "Guns N' Roses", title: "Patience"},
+{artist: "Aerosmith", title: "What It Takes"},
+{artist: "Bryan Adams", title: "Cloud Number Nine"},
+{artist: "Scorpions", title: "You and I"},
+{artist: "Foreigner", title: "Waiting for a Girl Like You"},
+{artist: "Phil Collins", title: "One More Night"},
+{artist: "Richard Marx", title: "Hazard"},
+{artist: "Chris de Burgh", title: "The Lady in Red"},
+{artist: "Bon Jovi", title: "Thank You for Loving Me"},
+{artist: "Scorpions", title: "Still Loving You"},
+{artist: "Foreigner", title: "I Want to Know What Love Is"},
+{artist: "Whitesnake", title: "Is This Love"},
+{artist: "Adele", title: "Hello"},
+{artist: "Guns N' Roses", title: "November Rain"},
+{artist: "Bryan Adams", title: "Please Forgive Me"},
+{artist: "Bon Jovi", title: "This Ain't a Love Song"},
+{artist: "Scorpions", title: "Send Me an Angel"},
+{artist: "Guns N' Roses", title: "Don't Cry"},
+{artist: "Mariah Carey", title: "All I Want for Christmas Is You"},
+{artist: "Robbie Williams", title: "Eternity"},
+{artist: "Lionel Richie", title: "Say You, Say Me"},
+{artist: "Bryan Adams", title: "Christmas Time"},
+{artist: "Chris Rea", title: "Driving Home for Christmas"}
+];
+// ISO 8601 naptári hét: hétfőn kezdődik, az első hét az a hét,
+// amelyik január 4-ét tartalmazza. Így 2027/01: 2026.12.28–2027.01.03.
+function getISOWeek(date) {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  const day = d.getUTCDay() || 7; // hétfő=1 ... vasárnap=7
+  d.setUTCDate(d.getUTCDate() + 4 - day);
+  const isoYear = d.getUTCFullYear();
+  const yearStart = new Date(Date.UTC(isoYear, 0, 1));
+  const week = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return { isoYear, week };
+}
+const { isoYear, week: rawWeek } = getISOWeek(new Date());
+const week = Math.min(52, rawWeek);
+document.getElementById("week").textContent=`${isoYear} · HÉT ${String(rawWeek).padStart(2,"0")}`;
+document.getElementById("listen").href=`https://www.youtube.com/watch?list=${playlistId}&index=${week}`;
+</script></body></html>
