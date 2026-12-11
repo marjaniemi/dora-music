@@ -7,16 +7,15 @@
 *{box-sizing:border-box}html{min-height:100%;background:#10231e}
 body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,32px) 14px;color:#f5f0e5;text-align:center;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at 50% 12%,rgba(106,128,112,.40),transparent 58%),linear-gradient(160deg,#29453b 0%,#1b332b 48%,#101f1b 100%)}
 main{width:min(100%,760px);margin:auto;position:relative;z-index:1}
-.brand{font-size:clamp(10px,2.4vw,13px);letter-spacing:.25em;font-weight:600;color:#d4dbd2;margin-bottom:15px}
-h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(37px,10vw,54px);line-height:1.08;margin:0 0 10px;font-weight:700;color:#f7f1e7}
-.week{font-size:12px;letter-spacing:.13em;color:#c6cec6;margin-bottom:clamp(18px,5vw,28px)}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(46px,12vw,76px);line-height:1.02;letter-spacing:.015em;margin:0 0 12px;font-weight:700;color:#f7f1e7}
+.week{font-size:13px;letter-spacing:.15em;color:#c6cec6;margin-bottom:clamp(18px,5vw,28px)}
 .panel{width:min(100%,560px);margin:0 auto;padding:clamp(16px,4vw,25px) clamp(12px,4vw,24px);border:1px solid rgba(220,229,219,.28);border-radius:20px;background:rgba(222,231,221,.075);box-shadow:0 16px 48px rgba(0,0,0,.12);backdrop-filter:blur(4px)}
 .player-wrap{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:12px;background:rgba(0,0,0,.24);display:grid;place-items:center}
 .player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .listen{border:0;display:inline-block;padding:15px 25px;border-radius:28px;background:#f7f1e7;color:#172c25;font-size:14px;font-weight:700;cursor:pointer}
-.placeholder{padding:14px}.surprise{font-size:14px;color:#d5d9d2;margin:0 0 16px}
+.placeholder{padding:14px}
 .footer{font-family:Georgia,serif;font-size:11px;line-height:1.5;color:rgba(231,235,226,.65);margin-top:20px}
-#testnav{display:none;align-items:center;justify-content:center;gap:12px;margin:18px auto 0}
+#testnav{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0}
 #testnav button{background:rgba(245,240,229,.10);border:1px solid rgba(230,235,225,.42);color:#f5f0e5;border-radius:22px;padding:10px 14px;font-size:11px;cursor:pointer}
 #testnav button:disabled{opacity:.3;cursor:default}#counter{min-width:45px;font-size:12px;color:#d4d9d1}
 #testlabel{display:none;margin-top:9px;font-size:9px;letter-spacing:.12em;color:rgba(231,235,226,.55)}
@@ -27,8 +26,8 @@ h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(37px,10vw,54px);l
 <body>
 <canvas id="heartFX" aria-hidden="true"></canvas>
 <main>
-<div class="brand">YEAR IN MUSIC</div><h1>A hét dala</h1><div class="week" id="week"></div>
-<section class="panel"><div class="player-wrap" id="player"><div class="placeholder"><div class="surprise">A heti meglepetés</div><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div></div></section>
+<h1>YEAR IN MUSIC</h1><div class="week" id="week"></div>
+<section class="panel"><div class="player-wrap" id="player"><div class="placeholder"><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div></div></section>
 <div class="footer">Minden héten új meglepetés. A QR-kód mindig ugyanaz marad.</div>
 <div id="testnav"><button id="prev" type="button">← ELŐZŐ</button><span id="counter">1 / 52</span><button id="next" type="button">KÖVETKEZŐ →</button></div>
 <div id="testlabel">TESZTMÓD · HETEK ELLENŐRZÉSE</div>
@@ -40,11 +39,10 @@ function isoWeek(date){const d=new Date(Date.UTC(date.getFullYear(),date.getMont
 const params=new URLSearchParams(location.search),testMode=params.get('teszthet')==='1',current=isoWeek(new Date());
 const asked=Number.parseInt(params.get('het')||String(current.week),10);let selectedWeek=testMode?Math.max(1,Math.min(52,Number.isFinite(asked)?asked:current.week)):Math.max(1,Math.min(52,current.week));
 const player=document.getElementById('player'),prev=document.getElementById('prev'),next=document.getElementById('next');
-function render(){stopHearts();if(ytPlayer){try{ytPlayer.destroy();}catch(e){}ytPlayer=null;}pendingVideoId=null;const info=testMode?{year:current.year,week:selectedWeek}:current;document.getElementById('week').textContent='A '+selectedWeek+'. HÉT DALA';document.getElementById('counter').textContent=selectedWeek+' / 52';prev.disabled=selectedWeek===1;next.disabled=selectedWeek===52;player.innerHTML='<div class="placeholder"><div class="surprise">A heti meglepetés</div><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div>';document.getElementById('listen').addEventListener('click',startPlayback);}
-let ytPlayer=null, pendingVideoId=null;
-window.onYouTubeIframeAPIReady=function(){
-  if(pendingVideoId) createYouTubePlayer(pendingVideoId);
-};
+function render(){stopHearts();if(ytPlayer){try{ytPlayer.destroy();}catch(e){}ytPlayer=null;}pendingVideoId=null;document.getElementById('week').textContent='A '+selectedWeek+'. HÉT DALA';document.getElementById('counter').textContent=selectedWeek+' / 52';prev.disabled=selectedWeek===1;next.disabled=selectedWeek===52;player.innerHTML='<div class="placeholder"><button class="listen" id="listen" type="button">MEGHALLGATOM</button></div>';document.getElementById('listen').addEventListener('click',startPlayback);}
+let ytPlayer=null, pendingVideoId=null, youtubeApiReady=!!(window.YT&&YT.Player);
+window.onYouTubeIframeAPIReady=function(){youtubeApiReady=true;if(pendingVideoId)createYouTubePlayer(pendingVideoId);};
+if(window.YT&&YT.Player)youtubeApiReady=true;
 function createYouTubePlayer(videoId){
   pendingVideoId=null;
   if(ytPlayer){try{ytPlayer.destroy();}catch(e){} ytPlayer=null;}
@@ -67,10 +65,17 @@ function createYouTubePlayer(videoId){
 function startPlayback(){
   const id=songs[selectedWeek-1].id;
   stopHearts();
-  if(window.YT&&YT.Player){createYouTubePlayer(id);}
-  else{pendingVideoId=id;}
+  if(window.YT&&YT.Player){youtubeApiReady=true;createYouTubePlayer(id);return;}
+  /* Fallback: the click itself creates the autoplay iframe, preserving the mobile user gesture. */
+  const frame=document.createElement('iframe');
+  frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0&playsinline=1';
+  frame.title='A hét dala';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;
+  player.replaceChildren(frame);
+  canvas.style.display='none';
 }
-if(testMode){document.getElementById('testnav').style.display='flex';document.getElementById('testlabel').style.display='block';prev.addEventListener('click',()=>{if(selectedWeek>1){selectedWeek--;render();}});next.addEventListener('click',()=>{if(selectedWeek<52){selectedWeek++;render();}});}
+prev.addEventListener('click',()=>{if(selectedWeek>1){selectedWeek--;render();}});
+next.addEventListener('click',()=>{if(selectedWeek<52){selectedWeek++;render();}});
+if(testMode){document.getElementById('testlabel').style.display='block';}
 render();
 
 /* Szívek: 90 mp után indulnak; a dal valódi végén tűzijátékként eltűnnek. */
